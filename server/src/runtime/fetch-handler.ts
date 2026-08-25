@@ -1,4 +1,5 @@
 import { getApp } from "./app-instance";
+import { resolveMetadata, injectMetadataIntoHtml } from "../utils/seo-meta";
 
 const ROOT_FEED_PATTERN = /^\/(rss\.xml|atom\.xml|rss\.json|feed\.json|feed\.xml)$/;
 const APP_PUBLIC_ROUTE_PATTERN = /^\/(favicon|favicon\.ico)(?:\/|$)/;
@@ -56,9 +57,21 @@ async function serveSpaEntry(request: Request, env: Env) {
     const indexRequest = new Request(new URL("/", url.origin), request);
     const indexResponse = await env.ASSETS.fetch(indexRequest);
     if (indexResponse.status === 200 || (indexResponse.status >= 300 && indexResponse.status < 400)) {
-      return indexResponse;
+      const html = await indexResponse.text();
+      const metadata = await resolveMetadata(url, env);
+      const injectedHtml = injectMetadataIntoHtml(html, metadata);
+
+      return new Response(injectedHtml, {
+        status: indexResponse.status,
+        headers: {
+          ...Object.fromEntries(indexResponse.headers.entries()),
+          "content-type": "text/html; charset=utf-8",
+        },
+      });
     }
-  } catch {}
+  } catch (err) {
+    console.error("Error in serveSpaEntry:", err);
+  }
 
   return null;
 }
