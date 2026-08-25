@@ -209,7 +209,7 @@ function TocRoute({
   const { TOC, cleanup } = useTableOfContents(".toc-content");
 
   return (
-    <AppRoute path={path} headerComponent={TOCHeader({ TOC })} paddingClassName="mx-4">
+    <AppRoute path={path} paddingClassName="mx-4">
       {(params) => children(params, TOC, cleanup)}
     </AppRoute>
   );

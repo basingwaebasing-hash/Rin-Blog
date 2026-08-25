@@ -158,6 +158,7 @@ export function injectMetadataIntoHtml(html: string, metadata: PageMetadata): st
   const metaTags: string[] = [
     `<title>${escapeHtml(metadata.title)}</title>`,
     `<meta name="description" content="${escapeHtml(metadata.description)}" />`,
+    `<meta property="og:site_name" content="Mbah Kakung" />`,
     `<meta property="og:type" content="${escapeHtml(metadata.type)}" />`,
     `<meta property="og:title" content="${escapeHtml(metadata.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(metadata.description)}" />`,
@@ -169,7 +170,9 @@ export function injectMetadataIntoHtml(html: string, metadata: PageMetadata): st
 
   if (metadata.image) {
     metaTags.push(`<meta property="og:image" content="${escapeHtml(metadata.image)}" />`);
+    metaTags.push(`<meta property="og:image:secure_url" content="${escapeHtml(metadata.image)}" />`);
     metaTags.push(`<meta name="twitter:image" content="${escapeHtml(metadata.image)}" />`);
+    metaTags.push(`<link rel="image_src" href="${escapeHtml(metadata.image)}" />`);
   }
 
   const tagsString = `\n    ${metaTags.join("\n    ")}\n`;
