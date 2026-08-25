@@ -105,7 +105,6 @@ export function FeedPage({ id }: { id: string }) {
             if (headImageUrl) {
               setHeadImage(headImageUrl);
             }
-            clean(id);
           }, 0);
         }
       });
