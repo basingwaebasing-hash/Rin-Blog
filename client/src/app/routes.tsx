@@ -8,12 +8,11 @@ import { Header } from "../components/header";
 import { Padding } from "../components/padding";
 import { getHeaderLayoutDefinition } from "../components/site-header/layout-registry";
 import { Tips, TipsPage } from "../components/tips";
-import useTableOfContents from "../hooks/useTableOfContents";
 import { useSiteConfig } from "../hooks/useSiteConfig";
 import { CallbackPage } from "../page/callback";
 import { CompatTasksPage } from "../page/compat-tasks";
 import { ErrorPage } from "../page/error";
-import { FeedPage, TOCHeader } from "../page/feed";
+import { FeedPage } from "../page/feed";
 import { FeedsPage } from "../page/feeds";
 import { FriendsPage } from "../page/friends";
 import { HealthPage } from "../page/health";
@@ -100,13 +99,13 @@ export function AppRoutes() {
         <ProfilePage />
       </AppRoute>
 
-      <TocRoute path="/feed/:id">
-        {(params, toc, cleanup) => <FeedPage id={params.id || ""} TOC={toc} clean={cleanup} />}
-      </TocRoute>
+      <AppRoute path="/feed/:id" paddingClassName="mx-4">
+        {(params) => <FeedPage id={params.id || ""} />}
+      </AppRoute>
 
-      <TocRoute path="/:alias">
-        {(params, toc, cleanup) => <FeedPage id={params.alias || ""} TOC={toc} clean={cleanup} />}
-      </TocRoute>
+      <AppRoute path="/:alias" paddingClassName="mx-4">
+        {(params) => <FeedPage id={params.alias || ""} />}
+      </AppRoute>
 
       <AppRoute path="/user/github">
         <TipsPage>
@@ -199,18 +198,4 @@ function AdminRoute({
   );
 }
 
-function TocRoute({
-  path,
-  children,
-}: {
-  path: PathPattern;
-  children: (params: DefaultParams, toc: () => JSX.Element, cleanup: (id: string) => void) => ReactNode;
-}) {
-  const { TOC, cleanup } = useTableOfContents(".toc-content");
 
-  return (
-    <AppRoute path={path} paddingClassName="mx-4">
-      {(params) => children(params, TOC, cleanup)}
-    </AppRoute>
-  );
-}

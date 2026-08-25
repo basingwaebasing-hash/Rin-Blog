@@ -22,6 +22,7 @@ export interface RequestOptions {
 export interface Feed {
   id: number;
   title: string | null;
+  alias?: string | null;
   content: string;
   uid: number;
   createdAt: string;
