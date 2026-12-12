@@ -60,13 +60,12 @@ async function serveSpaEntry(request: Request, env: Env) {
       const html = await indexResponse.text();
       const metadata = await resolveMetadata(url, env);
       const injectedHtml = injectMetadataIntoHtml(html, metadata);
+      const headers = new Headers(indexResponse.headers);
+      headers.set("content-type", "text/html; charset=utf-8");
 
       return new Response(injectedHtml, {
         status: indexResponse.status,
-        headers: {
-          ...Object.fromEntries(indexResponse.headers.entries()),
-          "content-type": "text/html; charset=utf-8",
-        },
+        headers,
       });
     }
   } catch (err) {
