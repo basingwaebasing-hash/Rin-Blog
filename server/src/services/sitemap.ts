@@ -125,7 +125,6 @@ Disallow: /admin/
 Disallow: /profile/
 Disallow: /login/
 Disallow: /search/
-Disallow: /writing/
 
 Sitemap: ${baseUrl}/sitemap.xml
 `;
