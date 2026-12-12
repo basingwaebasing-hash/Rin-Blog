@@ -18,7 +18,7 @@ export function AppProviders({
     <ClientConfigContext.Provider value={config}>
       <ProfileContext.Provider value={profile}>
         <Helmet>
-          <link rel="icon" href="/favicon.ico" />
+          <link rel="icon" type="image/png" href="/favicon.png" />
         </Helmet>
         {children}
       </ProfileContext.Provider>

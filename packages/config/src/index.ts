@@ -16,7 +16,7 @@ export const CLIENT_CONFIG_DEFAULTS = new Map(
     "login.enabled": true,
     "site.name": "Mbah Kakung",
     "site.description": "My lightweight personal blog",
-    "site.avatar": "",
+    "site.avatar": "/avatar.png",
     "site.page_size": 5,
   }),
 );
